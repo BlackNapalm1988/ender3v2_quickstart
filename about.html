@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About This Printer | Ender 3 V2 Guide</title>
+  <meta name="description" content="Beginner-friendly guide for an upgraded Ender 3 V2 with Sprite Direct Drive, CR Touch, Spider Hotend, and Professional Firmware.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E3</span>
+      <span>
+        <strong>ENDER 3 V2</strong>
+        <small>Upgraded FDM 3D Printer</small>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Open navigation">☰</button>
+    <nav class="top-nav">
+      <a href="index.html" data-page="start">Start Here</a>
+<a href="safety.html" data-page="safety">Safety & Setup</a>
+<a href="about.html" data-page="about">About This Printer</a>
+<a href="first-print.html" data-page="first-print">First Print Checklist</a>
+<a href="leveling.html" data-page="leveling">Bed Leveling & Z-Offset</a>
+<a href="models.html" data-page="models">Where to Download Models</a>
+<a href="slicer.html" data-page="slicer">Slicer Software</a>
+<a href="cad.html" data-page="cad">CAD & 3D Modeling</a>
+<a href="filament.html" data-page="filament">Filament Guide</a>
+<a href="maintenance.html" data-page="maintenance">Maintenance</a>
+<a href="tools.html" data-page="tools">Common Tools</a>
+<a href="troubleshooting.html" data-page="troubleshooting">Troubleshooting</a>
+<a href="youtube.html" data-page="youtube">YouTube Channels</a>
+<a href="resources.html" data-page="resources">Useful Links</a>
+<a href="glossary.html" data-page="glossary">Glossary</a>
+    </nav>
+  </header>
+
+  <main>
+    
+<section class="page-title">
+  <p class="eyebrow">Printer profile</p>
+  <h1>About This Printer</h1>
+  <p>This is not a stock Ender 3 V2. The upgrades make it more capable, but some stock tutorials and slicer settings may not match this specific machine.</p>
+</section>
+
+<section class="warning"><h2>Important note</h2><p>Generic Ender 3 V2 profiles often assume a Bowden extruder. This printer uses direct drive, so high retraction values like 5–6 mm may cause problems.</p></section>
+
+<section class="grid two">
+  <article class="panel"><h2>Sprite Direct Drive Extruder</h2><p>The filament drive motor sits close to the hotend, giving better control over extrusion than the original Bowden setup.</p><ul><li>Better for TPU and flexible materials</li><li>Lower retraction distance than stock Ender profiles</li><li>More consistent extrusion path</li></ul><p class="setting">PLA starting retraction: <strong>0.8–1.2 mm at 35–45 mm/s</strong></p></article>
+  <article class="panel"><h2>CR Touch</h2><p>The CR Touch measures the bed surface and helps compensate for small height differences.</p><ul><li>Helps first-layer consistency</li><li>Does not replace rough manual bed tramming</li><li>Requires correct Z-offset</li></ul></article>
+  <article class="panel"><h2>Spider Hotend</h2><p>The upgraded hotend is designed for improved heat performance and can support more demanding materials when tuned correctly.</p><ul><li>Stable extrusion</li><li>Better temperature headroom</li><li>Still start with PLA first</li></ul></article>
+  <article class="panel"><h2>Professional Firmware 2.1.3</h2><p>The custom firmware gives better tools for mesh leveling, Z-offset, tramming, and tuning from the printer screen.</p><ul><li>Better menu system</li><li>Useful calibration features</li><li>Do not randomly change advanced settings</li></ul></article>
+</section>
+
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>
