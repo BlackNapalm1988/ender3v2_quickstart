@@ -81,6 +81,7 @@ a{color:inherit}
 .top-nav a[data-page="slicer"]{--nav-icon:"◫"}
 .top-nav a[data-page="cad"]{--nav-icon:"◇"}
 .top-nav a[data-page="filament"]{--nav-icon:"●"}
+.top-nav a[data-page="firmware"]{--nav-icon:"⇧"}
 .top-nav a[data-page="maintenance"]{--nav-icon:"⚙"}
 .top-nav a[data-page="tools"]{--nav-icon:"⌘"}
 .top-nav a[data-page="troubleshooting"]{--nav-icon:"?"}
@@ -137,6 +138,10 @@ body[data-page="cad"] main > .panel + .grid,
 body[data-page="filament"] main > .panel + .material-table,
 body[data-page="filament"] main > .panel + .tip,
 body[data-page="filament"] main > .tip + .material-table,
+body[data-page="firmware"] main > .warning + .grid,
+body[data-page="firmware"] main > .grid + .guide-content,
+body[data-page="firmware"] main > .guide-content + .accordion,
+body[data-page="firmware"] main > .accordion + .grid,
 body[data-page="maintenance"] main > .page-title + .grid,
 body[data-page="safety"] main > .warning + .grid,
 body[data-page="tools"] main > .tip + .grid,
@@ -176,10 +181,51 @@ body[data-page="glossary"] main > .page-title + .glossary{margin-top:2rem}
 .decision-list p{margin:.4rem 0;padding:.75rem;border-radius:14px;background:rgba(255,255,255,.035)}
 .accordion details{border:1px solid var(--line);border-radius:18px;margin:.8rem 0;background:rgba(16,25,21,.82);overflow:hidden}
 .accordion summary{cursor:pointer;font-weight:800;padding:1rem;color:var(--text)}
-.accordion p{padding:0 1rem 1rem;margin:0}
+.accordion p,.accordion ol,.accordion ul{padding:0 1rem 1rem;margin:0}
+.accordion ol,.accordion ul{padding-left:2.2rem;color:var(--muted);line-height:1.65}
 .glossary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:1rem;row-gap:1.5rem}
 .glossary div{border:1px solid var(--line);border-radius:18px;padding:1rem;background:rgba(16,25,21,.8)}
 .muted{color:#73857b}
+code{
+  color:var(--green-2);
+  background:rgba(0,174,66,.1);
+  border:1px solid rgba(0,174,66,.22);
+  border-radius:6px;
+  padding:.08rem .32rem;
+}
+pre{
+  overflow:auto;
+  margin:1rem 0;
+  padding:1rem;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:rgba(2,4,3,.72);
+}
+pre code{
+  display:block;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--text);
+}
+.guide-content h2{margin-top:2rem}
+.guide-content h2:first-child{margin-top:0}
+.guide-content li{color:var(--muted);line-height:1.65;margin:.35rem 0}
+.guide-content table{
+  width:100%;
+  border-collapse:collapse;
+  margin:1rem 0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+.guide-content th,.guide-content td{
+  text-align:left;
+  padding:.85rem;
+  border-bottom:1px solid var(--line);
+}
+.guide-content th{color:var(--text);background:rgba(0,174,66,.12)}
+.guide-content tr:last-child td{border-bottom:0}
 @media (max-width:900px){
   body{padding-left:0}
   .site-header{

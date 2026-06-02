@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firmware Upgrade | Ender 3 V2 Guide</title>
+  <meta name="description" content="Recover or upgrade Ender 3 V2 Professional Firmware, including mainboard firmware, screen assets, EEPROM initialization, and recalibration.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="firmware">
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E3</span>
+      <span>
+        <strong>ENDER 3 V2</strong>
+        <small>Upgraded FDM 3D Printer</small>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Open navigation">☰</button>
+    <nav class="top-nav">
+      <a href="index.html" data-page="start">Start Here</a>
+<a href="safety.html" data-page="safety">Safety & Setup</a>
+<a href="about.html" data-page="about">About This Printer</a>
+<a href="first-print.html" data-page="first-print">First Print Checklist</a>
+<a href="leveling.html" data-page="leveling">Bed Leveling & Z-Offset</a>
+<a href="models.html" data-page="models">Where to Download Models</a>
+<a href="slicer.html" data-page="slicer">Slicer Software</a>
+<a href="cad.html" data-page="cad">CAD & 3D Modeling</a>
+<a href="filament.html" data-page="filament">Filament Guide</a>
+<a href="firmware.html" data-page="firmware">Firmware Upgrade</a>
+<a href="maintenance.html" data-page="maintenance">Maintenance</a>
+<a href="tools.html" data-page="tools">Common Tools</a>
+<a href="troubleshooting.html" data-page="troubleshooting">Troubleshooting</a>
+<a href="youtube.html" data-page="youtube">YouTube Channels</a>
+<a href="resources.html" data-page="resources">Useful Links</a>
+<a href="glossary.html" data-page="glossary">Glossary</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-title">
+      <p class="eyebrow">Professional Firmware</p>
+      <h1>Firmware Upgrade & Recovery</h1>
+      <p>Use this when updating mriscoc / Professional Firmware or recovering from a blank but backlit screen on an Ender 3 V2.</p>
+    </section>
+
+    <section class="warning">
+      <h2>Before flashing</h2>
+      <p>Power the printer off, unplug it, and confirm both your mainboard version and screen type. The firmware build must match the board, and the screen assets must match the display.</p>
+    </section>
+
+    <section class="grid three">
+      <article class="panel">
+        <h2>Mainboard</h2>
+        <p>Look for the version printed on the board.</p>
+        <ul>
+          <li><code>V4.2.2</code> uses a <code>422</code> build</li>
+          <li><code>V4.2.7</code> uses a <code>427</code> build</li>
+          <li>STM32 boards are the usual Professional Firmware target</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>Leveling</h2>
+        <p>Choose a build that matches the printer hardware.</p>
+        <ul>
+          <li>No probe: manual mesh or non-probe build</li>
+          <li>CR Touch / BLTouch: BLT or UBL probe build</li>
+          <li>Sprite and Spider setups may need a matching custom build</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>Screen</h2>
+        <p>Check the display board before flashing screen assets.</p>
+        <ul>
+          <li>DWIN: <code>DWIN_SET</code></li>
+          <li>DACAI: <code>private</code></li>
+          <li>TJC: <code>TJC_SET</code> or TJC-specific assets</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="panel guide-content">
+      <h2>1. Download the Correct Build</h2>
+      <p>Download Professional Firmware from the mriscoc releases page and choose the file that matches your motherboard, probe setup, and upgraded hardware.</p>
+      <p><a class="button" target="_blank" rel="noopener" href="https://github.com/mriscoc/Ender3V2S1/releases">Open Firmware Releases</a></p>
+
+      <h2>2. Prepare the SD Card</h2>
+      <p>Use a small SD card if available. An 8GB or 16GB card is ideal.</p>
+      <pre><code>FAT32
+Allocation unit size: 4096 bytes</code></pre>
+      <p>The SD card should be empty except for the firmware file. On macOS, clean hidden files after copying the firmware:</p>
+      <pre><code>dot_clean /Volumes/YOUR_SD_CARD_NAME</code></pre>
+
+      <h2>3. Rename the Firmware File</h2>
+      <p>Rename the downloaded <code>.bin</code> file to something short and unique.</p>
+      <pre><code>E3V2_060126.bin</code></pre>
+      <ul>
+        <li>Do not reuse the same filename from a previous flash.</li>
+        <li>Keep only one <code>.bin</code> file on the SD card.</li>
+        <li>Place the <code>.bin</code> file in the root of the SD card.</li>
+      </ul>
+
+      <h2>4. Flash the Printer Mainboard</h2>
+      <ol>
+        <li>Turn the printer off.</li>
+        <li>Insert the SD card into the printer's front SD card slot.</li>
+        <li>Turn the printer on.</li>
+        <li>Wait at least 60-90 seconds.</li>
+        <li>Turn the printer off.</li>
+        <li>Remove the SD card and check it on your computer.</li>
+      </ol>
+      <p>If the file changed from <code>.bin</code> to <code>.CUR</code>, the mainboard probably flashed successfully. If it stayed <code>.bin</code>, reformat the card, use a new filename, confirm the build, and try a different SD card if needed.</p>
+
+      <h2>5. Flash Screen Firmware / Display Assets</h2>
+      <p>The Ender 3 V2 screen has its own firmware/assets. Updating the printer mainboard does not always update the screen.</p>
+      <ol>
+        <li>Turn the printer off and unplug it.</li>
+        <li>Open the display housing.</li>
+        <li>Check that the ribbon cable is fully seated at the screen and mainboard.</li>
+        <li>Insert a FAT32-formatted microSD card with the correct display folder at the card root.</li>
+        <li>Turn the printer on and wait one to two minutes.</li>
+        <li>Turn the printer off, remove the card, reassemble the screen, and boot normally.</li>
+      </ol>
+      <table>
+        <thead>
+          <tr><th>Screen Type</th><th>Root Folder</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>DWIN</td><td><code>DWIN_SET</code></td></tr>
+          <tr><td>DACAI</td><td><code>private</code></td></tr>
+          <tr><td>TJC</td><td><code>TJC_SET</code> or TJC-specific assets</td></tr>
+        </tbody>
+      </table>
+
+      <h2>6. First Boot After Flashing</h2>
+      <p>Once the screen loads, initialize the printer settings in Professional Firmware.</p>
+      <pre><code>Control / Advanced / Initialize EEPROM
+Store Settings</code></pre>
+      <p>After that, reboot the printer.</p>
+
+      <h2>7. Recalibrate the Printer</h2>
+      <ol>
+        <li>Initialize EEPROM.</li>
+        <li>Store settings and reboot.</li>
+        <li>Set probe offsets.</li>
+        <li>Set Z-offset.</li>
+        <li>PID tune the hotend.</li>
+        <li>PID tune the bed.</li>
+        <li>Rebuild or reload your mesh.</li>
+        <li>Check E-steps or extruder rotation settings if needed.</li>
+        <li>Run a small test print.</li>
+      </ol>
+    </section>
+
+    <section class="accordion">
+      <details open>
+        <summary>Blank backlit screen recovery checklist</summary>
+        <ol>
+          <li>Check the display ribbon cable at both ends.</li>
+          <li>Confirm the motherboard version: <code>V4.2.2</code> or <code>V4.2.7</code>.</li>
+          <li>Confirm the correct firmware build: <code>422</code> or <code>427</code>.</li>
+          <li>Reformat the SD card as FAT32 with 4096 allocation size.</li>
+          <li>Put only one firmware <code>.bin</code> file on the SD card.</li>
+          <li>Rename the <code>.bin</code> file to a new unique name.</li>
+          <li>Flash the mainboard and confirm the file changes to <code>.CUR</code>.</li>
+          <li>If the screen is still blank, flash the display firmware/assets.</li>
+          <li>Confirm the display assets match your screen type.</li>
+          <li>If still blank, try official Creality firmware as a sanity check.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Common mistakes</summary>
+        <ul>
+          <li>Flashing a <code>427</code> build on a <code>422</code> board, or the reverse.</li>
+          <li>Using <code>DWIN_SET</code> on a DACAI screen, or the wrong TJC assets.</li>
+          <li>Reusing the same firmware filename.</li>
+          <li>Leaving hidden macOS files on the SD card.</li>
+          <li>Using a card that is too large or formatted incorrectly.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="grid cards resource-grid">
+      <a class="card" target="_blank" rel="noopener" href="https://github.com/mriscoc/Ender3V2S1"><h3>Professional Firmware GitHub</h3><p>Project documentation and source.</p></a>
+      <a class="card" target="_blank" rel="noopener" href="https://github.com/mriscoc/Ender3V2S1/wiki/How-to-update-the-display"><h3>Display Update Wiki</h3><p>Screen firmware and asset update details.</p></a>
+      <a class="card" target="_blank" rel="noopener" href="https://github.com/mriscoc/Ender3V2S1/wiki/How-to-install-the-firmware"><h3>Firmware Install Wiki</h3><p>Professional Firmware installation steps.</p></a>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>
